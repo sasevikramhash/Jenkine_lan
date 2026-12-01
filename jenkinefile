@@ -1,18 +1,38 @@
-pipeline{
-   agent any
-   
-   parameters{
-    choice(
-     name: 'Environment',
-     choices:['Dev','Production','Deployment'],
-     description: 'Select Environment'
-    )
-   }
-   stages{
-     stage('Deploy'){
-      steps{
-       echo 'Enviroment selected: ${params.Environment}'
-      }
-     }
-   }
+
+pipeline {
+    agent any
+
+    parameters {
+        booleanParam(
+            name: 'RUN_TESTS',
+            defaultValue: true,
+            description: 'Do you want to run tests?'
+        )
+    }
+
+    stages {
+        stage('Build') {
+            steps {
+                echo 'Application Build Successful'
+            }
+        }
+
+        stage('Test') {
+            when {
+                expression {
+                    return params.RUN_TESTS
+                }
+            }
+            steps {
+                echo 'Running Application Tests'
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                echo 'Application Deployed Successfully'
+            }
+        }
+    }
 }
+

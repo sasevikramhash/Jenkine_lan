@@ -1,0 +1,18 @@
+pipeline{
+   agent any
+   
+   parameters{
+    choice(
+     name: 'Environment',
+     choices:['Dev','Production','Deployment'],
+     description: 'Select Environment'
+    )
+   }
+   stages{
+     stage('Deploy'){
+      steps{
+       echo 'Enviroment selected: ${params.Environment}'
+      }
+     }
+   }
+}
